@@ -1,0 +1,17 @@
+# Arduino IDE build files
+*.elf
+*.bin
+*.hex
+*.map
+*.lock
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# VS Code / PlatformIO (if used)
+.vscode/
+.pio/
+
+# Local secrets (good practice to ignore if you add one later)
+secrets.h
