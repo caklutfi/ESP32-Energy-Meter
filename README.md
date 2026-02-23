@@ -8,15 +8,17 @@ A comprehensive IoT energy monitoring solution based on the ESP32 and PZEM-004T 
 - **Dual Dashboard**:
   - **OLED Display**: 8-page physical interface for on-device monitoring.
   - **Web Dashboard**: Modern, dark-mode web interface hosted on the ESP32.
-- **Data Logging**:
+- **Data & Control**:
   - Tracks **Today**, **Yesterday**, **Current Month**, **Previous Month**, and **Total** energy usage.
-  - Logs daily energy consumption to an internal CSV file (`data.csv`) downloadable via the web interface.
+  - Logs daily energy consumption to an internal CSV file, downloadable from the web dashboard.
+  - Remote device reboot and log file deletion via the web dashboard.
 - **Connectivity**:
   - **WiFiManager**: Easy WiFi configuration via a captive portal (no hardcoding credentials).
   - **MQTT**: Publishes JSON data to a broker (e.g., Mosquitto, Home Assistant).
+  - **MQTT Control**: Remotely reboot the device by sending an MQTT command.
   - **OTA Updates**: Update firmware wirelessly over WiFi.
 - **Robustness**:
-  - **Data Persistence**: Saves energy counters to NVS (Non-Volatile Storage) to survive power outages.
+  - **Data Persistence**: Saves energy counters to Non-Volatile Storage (NVS) to survive power outages.
   - **Auto-Recovery**: Handles sensor disconnection and network dropouts gracefully.
   - **Screen Saver**: Turns off OLED after 5 minutes to prevent burn-in.
 
@@ -88,16 +90,18 @@ Install the following libraries via the Arduino Library Manager:
 - Open a browser and navigate to `http://<ESP_IP_ADDRESS>/`.
 - **Features**:
   - Live data cards (updates every 10s).
-  - **Download CSV Log**: Click the link to get `data.csv` containing daily energy history.
+  - **Download Log**: A button to download the `data.csv` file containing daily energy history.
+  - **Remote Controls**: Buttons to remotely reboot the device and to delete the CSV log file.
 
 ### 4. MQTT Integration
 
 The device publishes a JSON payload to the configured topic (default: `caklutfi/power/pzem_main`) every 10 seconds.
 
-**Payload Structure:**
+**Example Payload:**
 
 ```json
 {
+  "timestamp": "2024-02-23 16:15:33",
   "v": 220.5, // Voltage (V)
   "i": 1.25, // Current (A)
   "p": 275, // Power (W)
